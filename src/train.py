@@ -9,6 +9,8 @@ from model import SignGRU
 
 from features import COLS
 
+from sklearn.metrics import classification_report, confusion_matrix  # put this with the other imports at the top
+
 GROUPS = {
   "hands": COLS["hands"],
   "hands_body": np.r_[COLS["hands"], COLS["body"]],
@@ -85,3 +87,11 @@ torch.save({
   "n_features": X.shape[2],
   "cols": cols.tolist(),
 }, f"models/sign_gru_{group}{'_final' if final else ''}.pt")
+
+if not final:
+  model.eval()
+  with torch.no_grad():
+    test_pred = model(X_test).argmax(dim=1).numpy()   # predicted sign index for each test example
+  labels = list(range(len(names)))                    # 0, 1, 2 ... one index per sign
+  print(classification_report(y_test.numpy(), test_pred, labels=labels, target_names=names, digits=3))
+  print(confusion_matrix(y_test.numpy(), test_pred, labels=labels))
