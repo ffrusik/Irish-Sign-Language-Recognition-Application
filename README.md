@@ -128,4 +128,4 @@ The live demo works best with good, even lighting. In low light the hand detecto
 
 ## Author
 
-Ruslan Fefelov - BSc Computer Science, ATU Donegal
+Ruslan Fefelov - BSc (Hons) Computer Science, ATU Donegal
