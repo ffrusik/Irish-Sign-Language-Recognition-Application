@@ -112,8 +112,8 @@ The live demo works best with good, even lighting. In low light the hand detecto
 
 ## Current status and limitations
 
-- Three signs, recorded by a single signer so far. Results on a larger vocabulary and on new signers will be lower, and measuring that honestly is part of the project.
-- The signs have not yet been validated by ISL users. User testing will be done with ethics approval from ATU.
+- Five signs, recorded by 3 signers. Results on a larger vocabulary and on new signers might be lower, and measuring that honestly is part of the project.
+- The signs have not yet been validated by ISL users.
 - Isolated signs only, not continuous signing or sentences.
 - The model currently relies on hands, body position and parts of the face. Head movement (e.g. tilt) is not used yet.
 
