@@ -9,7 +9,7 @@ from model import SignGRU
 
 from features import COLS
 
-from sklearn.metrics import classification_report, confusion_matrix  # put this with the other imports at the top
+from sklearn.metrics import classification_report, confusion_matrix
 
 GROUPS = {
   "hands": COLS["hands"],
