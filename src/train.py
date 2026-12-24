@@ -4,7 +4,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from dataset import load_all
+from dataset import load_all, load_persons
 from model import SignGRU
 
 from features import COLS
@@ -24,12 +24,17 @@ group = sys.argv[1]   # which feature set to train on
 cols = GROUPS[group]
 
 X, y, sessions, names = load_all()
+persons = load_persons()
 X = X[:, :, cols]
 
-final = len(sys.argv) > 2 and sys.argv[2] == "final"
-
-test = sessions == "S3"   # hold out one whole session for testing
+arg = sys.argv[2] if len(sys.argv) > 2 else None
+final = arg == "final"
+if arg in persons:
+  test = persons == arg    # hold out one whole person for testing
+else:
+  test = sessions == "S3"   # hold out one whole session for testing
 train = np.ones(len(sessions), dtype=bool) if final else ~test
+print(f"train: {train.sum()}, test: {test.sum()} (final={final})")
 
 # standardize every feature using statistics of the training part only
 mean = X[train].mean(axis=(0, 1))          # (191,)  or (n_features,) depending on the group
@@ -41,6 +46,9 @@ X_train = torch.tensor(X[train], dtype=torch.float32)
 y_train = torch.tensor(y[train], dtype=torch.long)
 X_test = torch.tensor(X[test], dtype=torch.float32)
 y_test = torch.tensor(y[test], dtype=torch.long)
+
+SEED = 42
+torch.manual_seed(SEED)   # fixes weight initialisation, dropout masks and the face-drop random numbers
 
 DROPOUT = 0.3
 FACE_DROP = 0.3 # use face features only with this probability during training (to avoid overfitting to the face and rely on hands more)
