@@ -15,7 +15,7 @@ THRESHOLD = 0.7
 
 def main():
   # model, checkpoint = load_model()
-  model, checkpoint = load_model("models/sign_gru_hands_body_mouth_final.pt")
+  model, checkpoint = load_model()
   cap = cv2.VideoCapture(0, cv2.CAP_DSHOW)
   cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*"MJPG"))   # set before width and height
   cap.set(cv2.CAP_PROP_FRAME_WIDTH, 1280)
