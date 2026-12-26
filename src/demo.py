@@ -6,7 +6,9 @@ import torch
 
 from model import SignGRU
 
-def load_model(path="models/sign_gru.pt"):
+DEFAULT_MODEL = "models/sign_gru_hands_body_mouth_final.pt"   # the final model, trained on all sessions
+
+def load_model(path=DEFAULT_MODEL):
   checkpoint = torch.load(path)
   model = SignGRU(checkpoint["n_features"], len(checkpoint["names"]))
   model.load_state_dict(checkpoint["model"])
