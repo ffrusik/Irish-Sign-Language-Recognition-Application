@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "src")
+sys.path.insert(0, "ml")
 
 import cv2
 import mediapipe as mp

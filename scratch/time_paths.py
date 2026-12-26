@@ -1,6 +1,6 @@
 import sys
 import time
-sys.path.insert(0, "src")
+sys.path.insert(0, "ml")
 
 import cv2
 from video_utils import FrameProcessor
