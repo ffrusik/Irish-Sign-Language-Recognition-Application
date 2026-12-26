@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "src")
+sys.path.insert(0, "ml")
 
 from video_utils import get_wrist_heights, get_frame_data, find_segments
 from recognise import wrist_heights_from_frames

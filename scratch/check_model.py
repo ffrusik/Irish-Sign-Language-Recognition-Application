@@ -1,5 +1,5 @@
 import sys
-sys.path.insert(0, "src")
+sys.path.insert(0, "ml")
 
 import torch
 from model import SignGRU

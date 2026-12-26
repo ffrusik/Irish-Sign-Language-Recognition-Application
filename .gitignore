@@ -9,4 +9,9 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 
+# Django
+.env
+backend/.env
+backend/db.sqlite3
+
 .vscode

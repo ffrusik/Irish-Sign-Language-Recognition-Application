@@ -1,6 +1,6 @@
 import sys
 import time
-sys.path.insert(0, "src")
+sys.path.insert(0, "ml")
 
 from video_utils import get_frame_data, get_wrist_heights
 
