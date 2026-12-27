@@ -1,0 +1,14 @@
+.input {
+  max-width: 100%;
+  color: var(--muted);
+}
+
+.input::file-selector-button {
+  margin-right: 12px;
+  padding: 10px 16px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  color: var(--text);
+  background: #ffffff;
+  cursor: pointer;
+}
