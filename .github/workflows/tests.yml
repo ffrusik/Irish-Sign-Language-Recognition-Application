@@ -1,0 +1,27 @@
+name: Tests
+
+on: push
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+
+      - name: Install system libraries
+        run: sudo apt-get update && sudo apt-get install -y libgl1 libegl1 libgles2
+
+      # torch is very big and these tests do not need it
+      - name: Install Python libraries
+        run: |
+          grep -v "^torch==" requirements.txt > ci-requirements.txt
+          pip install -r ci-requirements.txt
+
+      - name: Run tests
+        run: pytest -v
