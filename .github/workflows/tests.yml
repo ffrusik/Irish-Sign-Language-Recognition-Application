@@ -25,3 +25,5 @@ jobs:
 
       - name: Run tests
         run: pytest -v
+        env:
+          DJANGO_SETTINGS_MODULE: key-for-tests

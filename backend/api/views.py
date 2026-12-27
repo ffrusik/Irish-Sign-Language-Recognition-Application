@@ -24,7 +24,7 @@ def is_video(file):
 @require_POST
 def recognise(request):
   # video file in, list of recognised signs out
-  video = request.FILES["video"]
+  video = request.FILES.get("video")
   if video is None:
     return JsonResponse({"error": "No video file provided"}, status=400)
   if not is_video(video):
