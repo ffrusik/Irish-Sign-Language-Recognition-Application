@@ -1,0 +1,50 @@
+.camera {
+  margin-bottom: 24px;
+}
+
+.preview {
+  display: block;
+  width: 100%;
+  margin-bottom: 16px;
+  border-radius: 12px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  background: #000000;
+  transform: scaleX(-1); /* mirror only what the user sees, not the recording */
+}
+
+.button {
+  padding: 10px 24px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-weight: 600;
+  color: var(--text);
+  background: #ffffff;
+  cursor: pointer;
+}
+
+.button:hover {
+  background: var(--surface);
+}
+
+.button:disabled {
+  color: var(--muted);
+  cursor: not-allowed;
+}
+
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.recording,
+.recording:hover {
+  border-color: var(--error);
+  color: #ffffff;
+  background: var(--error);
+}
+
+.error {
+  color: var(--error);
+}

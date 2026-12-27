@@ -6,6 +6,7 @@ import { useMutation } from "@tanstack/react-query";
 import ResultList from "./components/ResultList/ResultList";
 
 import styles from "./App.module.css";
+import CameraRecorder from "./components/CameraRecorder/CameraRecorder";
 
 function App() {
   const [video, setVideo] = useState<File | null>(null);
@@ -41,6 +42,10 @@ function App() {
           {isPending ? "Analysing..." : "Analyse"}
         </button>
       </div>
+      <CameraRecorder
+        onRecorded={(file) => mutate(file)}
+        disabled={isPending}
+      />
       <div className={styles.results}>
         {error && (
           <p role="alert" className={styles.error}>
