@@ -5,6 +5,8 @@ import { recogniseVideo } from "./api/recognise";
 import { useMutation } from "@tanstack/react-query";
 import ResultList from "./components/ResultList/ResultList";
 
+import styles from "./App.module.css";
+
 function App() {
   const [video, setVideo] = useState<File | null>(null);
   const {
@@ -27,27 +29,27 @@ function App() {
   }
 
   return (
-    <>
-      <h1>Irish Sign Language</h1>
-      <div>
+    <main className={styles.page}>
+      <h1 className={styles.title}>Irish Sign Language</h1>
+      <div className={styles.controls}>
         <VideoPicker onSelect={onSelectVideo} />
-        <p>{video ? video.name : "No video yet"}</p>
-      </div>
-      <div>
         <button
+          className={styles.button}
           onClick={() => onAnalyseVideo(video)}
           disabled={!video || isPending}
         >
-          Analyse
+          {isPending ? "Analysing..." : "Analyse"}
         </button>
       </div>
-      <div>
-        <h2>Recognised Signs</h2>
-        {error && <p style={{ color: "red" }}>Error: {error.message}</p>}
-        {isPending && <p>Loading...</p>}
+      <div className={styles.results}>
+        {error && (
+          <p role="alert" className={styles.error}>
+            {error.message}
+          </p>
+        )}
         {signs && <ResultList signs={signs} />}
       </div>
-    </>
+    </main>
   );
 }
 
